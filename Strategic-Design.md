@@ -1,4 +1,3 @@
-# Strategic Design
 This section provides a common, ubiquitous language to ensure clear communication among developers and stakeholders. Additionally, a high level overview can be found by examining the breakdown of the problem and solution space.
 
 ## Ubiquitous Language
