@@ -21,14 +21,36 @@ This section provides a common, ubiquitous language to ensure clear communicatio
 * Handle users scanning QR codes when taking items off the shelf.
 * Handle updates whenever new shipments of items are received in the lab.
 * Handle configuration of notifications (resolve & hide from view, modify email list per department)
-* Aggregates
-    * Department
-* Entities
-    * Item
-    * Notification
 
 ### Projection Generation
 * Contains the current state of the system. Current state that is tracked includes:
     * Current item quantity
     * Unresolved notifications
+
+## Bounded Contexts
+### InventoryManagement
+* Aggregates
+    * Department
+* Entities
+    * Item
+    * Notification
+* Domain Events
+    * ItemBarcodeScanned
+* Integration Events
+    * Publish
+        * ItemReceived
+        * ItemUsed
+        * ItemQuantityAdjusted
+    * Consume (None)
+
+### ProjectionService
 * DDD isn't suitable for this service as its merely dealing with creating data sets to be consumed by the frontend.
+* Projection object models include:
+    * ItemQuantityProjection
+    * ItemNotificationProjection
+ * Integration Events
+    * Publish (None)
+    * Consume
+        * ItemReceived
+        * ItemUsed
+        * ItemQuantityAdjusted
